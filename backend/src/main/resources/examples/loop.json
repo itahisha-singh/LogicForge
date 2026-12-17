@@ -1,0 +1,59 @@
+{
+  "name": "Circular approval journey",
+  "domains": {
+    "approved": [
+      "yes",
+      "no"
+    ]
+  },
+  "rules": [],
+  "start": "manager",
+  "nodes": [
+    {
+      "id": "manager",
+      "label": "Manager review",
+      "terminal": false
+    },
+    {
+      "id": "finance",
+      "label": "Finance review",
+      "terminal": false
+    },
+    {
+      "id": "done",
+      "label": "Approved",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "manager",
+      "to": "finance",
+      "label": "Send for review",
+      "guard": {},
+      "set": {}
+    },
+    {
+      "id": "T2",
+      "from": "finance",
+      "to": "manager",
+      "label": "Return to manager",
+      "guard": {
+        "approved": "no"
+      },
+      "set": {}
+    },
+    {
+      "id": "T3",
+      "from": "finance",
+      "to": "done",
+      "label": "Approve",
+      "guard": {
+        "approved": "yes"
+      },
+      "set": {}
+    }
+  ],
+  "invariants": []
+}

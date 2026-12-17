@@ -1,0 +1,60 @@
+{
+  "name": "Conflicting discount policies",
+  "domains": {
+    "tier": [
+      "standard",
+      "premium"
+    ],
+    "discount": [
+      "0",
+      "15",
+      "20"
+    ]
+  },
+  "rules": [
+    {
+      "id": "SALES",
+      "name": "Premium discount",
+      "when": {
+        "tier": "premium"
+      },
+      "set": {
+        "discount": "20"
+      }
+    },
+    {
+      "id": "FINANCE",
+      "name": "Cap premium discount",
+      "when": {
+        "tier": "premium"
+      },
+      "set": {
+        "discount": "15"
+      }
+    }
+  ],
+  "start": "checkout",
+  "nodes": [
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "terminal": false
+    },
+    {
+      "id": "done",
+      "label": "Order accepted",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "checkout",
+      "to": "done",
+      "label": "Submit order",
+      "guard": {},
+      "set": {}
+    }
+  ],
+  "invariants": []
+}

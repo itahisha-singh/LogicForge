@@ -1,0 +1,87 @@
+{
+  "name": "Refund workflow with manual review",
+  "domains": {
+    "risk": [
+      "normal",
+      "suspicious"
+    ],
+    "account": [
+      "active",
+      "frozen"
+    ]
+  },
+  "rules": [
+    {
+      "id": "SEC-01",
+      "name": "Freeze suspicious customers",
+      "when": {
+        "risk": "suspicious"
+      },
+      "set": {
+        "account": "frozen"
+      }
+    }
+  ],
+  "start": "cancel",
+  "nodes": [
+    {
+      "id": "cancel",
+      "label": "Order cancelled",
+      "terminal": false
+    },
+    {
+      "id": "review",
+      "label": "Refund review",
+      "terminal": false
+    },
+    {
+      "id": "complete",
+      "label": "Refund completed",
+      "terminal": true
+    },
+    {
+      "id": "manual",
+      "label": "Manual review",
+      "terminal": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "cancel",
+      "to": "review",
+      "label": "Request refund",
+      "guard": {},
+      "set": {}
+    },
+    {
+      "id": "T2",
+      "from": "review",
+      "to": "complete",
+      "label": "Issue refund",
+      "guard": {
+        "account": "active"
+      },
+      "set": {}
+    },
+    {
+      "id": "T3",
+      "from": "review",
+      "to": "manual",
+      "label": "Escalate frozen account",
+      "guard": {
+        "account": "frozen"
+      },
+      "set": {}
+    },
+    {
+      "id": "T4",
+      "from": "manual",
+      "to": "complete",
+      "label": "Approved manual refund",
+      "guard": {},
+      "set": {}
+    }
+  ],
+  "invariants": []
+}
