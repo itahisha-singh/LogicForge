@@ -130,3 +130,18 @@ See [Architecture](docs/ARCHITECTURE.md), [API & model reference](docs/API.md), 
 - The cross-layer finding is a counterfactual for a specific path, not a proof that a single rule is the sole root cause.
 - Tests are generated from observed findings and require a corrected model to validate a repair. Suggestions are advisory.
 - Saved versions preserve JSON snapshots; findings and witness steps are also stored in normalized relational tables. The UI does not yet support drag-and-drop layout, automatic fix synthesis, OpenTelemetry, external integrations, or asynchronous verification workers.
+
+## Application Screenshots
+
+### Verification Dashboard
+![Verification Dashboard](docs/screenshots/dashboard.png)
+
+### Counterexample Replay
+![Counterexample Replay](docs/screenshots/counterexample.png)
+
+### Business Rule and Workflow Model Studio
+![Model Studio](docs/screenshots/model-studio.png)
+
+### Version Comparison and Regression Analysis
+![Version Comparison](docs/screenshots/version-comparison.png)
+
